@@ -1,0 +1,21 @@
+name: Zrób drzewo
+on:
+  workflow_dispatch:
+    inputs:
+      folder: {description: Folder z drzewo.json, default: moje-drzewo, required: true}
+      format: {description: Format, type: choice, options: [html, pwa, artefakt, wszystko], default: html}
+permissions: {contents: read}
+jobs:
+  drzewo:
+    runs-on: ubuntu-latest
+    steps:
+      # Gotowe drzewo widzi każdy, kto widzi repo, więc w publicznym działa tylko przykład.
+      - if: ${{ !github.event.repository.private && inputs.folder != 'przyklad' }}
+        run: echo "::error::To repo jest publiczne. Zmień je na prywatne, zanim zrobisz drzewo swojej rodziny." && exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node generator/generuj.js "$FOLDER" "$FORMAT"
+        env: {FOLDER: "${{ inputs.folder }}", FORMAT: "${{ inputs.format }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: gotowe-drzewo, path: "${{ inputs.folder }}/gotowe", retention-days: 3}

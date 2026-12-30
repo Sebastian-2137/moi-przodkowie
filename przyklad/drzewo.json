@@ -1,0 +1,211 @@
+{
+ "tytul": "Rodzina Przykładowych",
+ "logo": "Przykładowi",
+ "wstep": "Zmyślona rodzina, która pokazuje, jak działa drzewo.",
+ "start": "ola",
+ "srodek": "Ola",
+ "przed": "Olą",
+ "droga": "Droga do Oli",
+ "galezie": [
+  "Przykładowi",
+  "Wymysłowscy",
+  "Zmyśleni",
+  "Brzozowscy"
+ ],
+ "osoby": {
+  "ola": {
+   "imie": "Ola",
+   "nazwisko": "Przykładowa",
+   "zyje": true,
+   "ojciec": "adam",
+   "matka": "ewa"
+  },
+  "adam": {
+   "imie": "Adam",
+   "nazwisko": "Przykładowy",
+   "zyje": true,
+   "ojciec": "jan",
+   "matka": "maria"
+  },
+  "ewa": {
+   "imie": "Ewa",
+   "nazwisko": "Zmyślona",
+   "zyje": true,
+   "ojciec": "piotr",
+   "matka": "anna"
+  },
+  "jan": {
+   "imie": "Jan",
+   "nazwisko": "Przykładowy",
+   "daty": "1921–1990",
+   "opis": "Kowal ze Wsi Pierwszej.",
+   "zyje": false,
+   "pewnosc": "rodzina",
+   "skad": "Tak pamięta rodzina.",
+   "brakuje": "Aktu urodzenia.",
+   "ojciec": "walenty",
+   "matka": "zofia"
+  },
+  "maria": {
+   "imie": "Maria",
+   "nazwisko": "Wymysłowska",
+   "daty": "1925–2001",
+   "zyje": false,
+   "pewnosc": "rodzina"
+  },
+  "piotr": {
+   "imie": "Piotr",
+   "nazwisko": "Zmyślony",
+   "daty": "1919–1984",
+   "zyje": false,
+   "pewnosc": "rodzina"
+  },
+  "anna": {
+   "imie": "Anna",
+   "nazwisko": "Brzozowska",
+   "daty": "1923–1999",
+   "zyje": false,
+   "pewnosc": "rodzina"
+  },
+  "walenty": {
+   "imie": "Walenty",
+   "nazwisko": "Przykładowy",
+   "daty": "ur. ok. 1890",
+   "zyje": false,
+   "pewnosc": "indeks",
+   "skad": "Jest ojcem Jana w indeksie.",
+   "brakuje": "Skanu aktu ślubu.",
+   "ojciec": "szczepan"
+  },
+  "zofia": {
+   "imie": "Zofia",
+   "nazwisko": "Niby",
+   "daty": "ur. ok. 1895",
+   "zyje": false,
+   "pewnosc": "indeks",
+   "skad": "Jest matką Jana w indeksie.",
+   "brakuje": "Skanu aktu ślubu."
+  },
+  "szczepan": {
+   "imie": "Szczepan",
+   "nazwisko": "Przykładowy",
+   "daty": "ur. ok. 1860",
+   "zyje": false,
+   "pewnosc": "prawdopodobne",
+   "skad": "Zgadza się wieś i wiek.",
+   "brakuje": "Aktu, który wymienia rodziców Walentego."
+  }
+ },
+ "akty": [
+  {
+   "id": "1915-slub",
+   "rodzaj": "slub",
+   "rok": 1915,
+   "tytul": "Walenty i Zofia",
+   "opis": "Ślub, parafia Wieś Pierwsza, akt 7",
+   "osoby": [
+    "walenty",
+    "zofia"
+   ],
+   "miejsce": "Wieś Pierwsza",
+   "skan": false
+  },
+  {
+   "id": "1921-chrzest",
+   "rodzaj": "chrzest",
+   "rok": 1921,
+   "tytul": "Chrzest Jana",
+   "opis": "Parafia Wieś Druga, akt 12",
+   "osoby": [
+    "jan",
+    "walenty",
+    "zofia"
+   ],
+   "miejsce": "Wieś Druga",
+   "skan": false
+  }
+ ],
+ "os": [
+  {
+   "rok": "1915",
+   "tytul": "Wesele",
+   "tekst": "Walenty i Zofia pobrali się we Wsi Pierwszej.",
+   "osoby": [
+    "walenty",
+    "zofia"
+   ]
+  }
+ ],
+ "miejsca": {
+  "Wieś Pierwsza": {
+   "szer": 50.8,
+   "dl": 20.6,
+   "opis": "Tu mieszkali Przykładowi."
+  },
+  "Wieś Druga": {
+   "szer": 50.84,
+   "dl": 20.7,
+   "opis": "Tu ochrzczono Jana."
+  }
+ },
+ "historia": [
+  {
+   "lata": "1915",
+   "tytul": "Od wesela",
+   "tekst": [
+    "Najstarszy znany ślub tej zmyślonej rodziny odbył się w 1915 roku.",
+    {
+     "ciekawostka": "Akt ślubu zwykle podaje rodziców obojga młodych."
+    },
+    {
+     "podtytul": "Co już wiemy"
+    },
+    {
+     "tabela": [
+      [
+       "Rok",
+       "Wydarzenie"
+      ],
+      [
+       "1915",
+       "ślub Walentego i Zofii"
+      ],
+      [
+       "1921",
+       "chrzest Jana"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "rzeki": {
+  "Struga": {
+   "grubosc": 7,
+   "podpis": [
+    50.79,
+    20.67
+   ],
+   "linie": [
+    [
+     [
+      50.86,
+      20.63
+     ],
+     [
+      50.83,
+      20.65
+     ],
+     [
+      50.81,
+      20.66
+     ],
+     [
+      50.78,
+      20.66
+     ]
+    ]
+   ]
+  }
+ }
+}
