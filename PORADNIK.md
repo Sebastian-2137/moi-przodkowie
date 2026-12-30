@@ -131,7 +131,7 @@ Dobre do historii wsi, spisów parafii i rzadkich nazwisk. Przy zwykłych rodzin
 Są dwa sposoby. Oba dają wynik z indeksu, a dowodem jest dopiero akt.
 
 - **Ręcznie:** otwórz link, zaznacz całą stronę, wklej na czat z AI.
-- **Automatem:** `automat/geneteka.js`, jedno zapytanie na 120 sekund. Opis w README.
+- **Automatem:** `automat/geneteka.js`, jedno zapytanie na 15 sekund. Opis w README.
 
 | Część adresu | Znaczenie |
 |---|---|

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // node automat/geneteka.js <folder>
-// Czyta <folder>/zapytania.json, pyta Genetekę po jednym zapytaniu co 120 sekund i zapisuje wyniki w <folder>/wyniki/.
-// 120 sekund to Crawl-delay z robots.txt Geneteki. Nie skracaj go i nie uruchamiaj kilku kopii naraz.
+// Czyta <folder>/zapytania.json, pyta Genetekę po jednym zapytaniu co 15 sekund i zapisuje wyniki w <folder>/wyniki/.
+// 15 sekund to minimum uzgodnione z administratorem Geneteki. Nie skracaj go i nie uruchamiaj kilku kopii naraz.
 const fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto');
-const PRZERWA=120500,D=path.resolve(process.argv[2]||'.'),W=path.join(D,'wyniki'),ZEGAR=path.join(os.homedir(),'.geneteka-ostatnie'),BLOK=path.join(os.homedir(),'.geneteka-praca');
+const PRZERWA=15500,D=path.resolve(process.argv[2]||'.'),W=path.join(D,'wyniki'),ZEGAR=path.join(os.homedir(),'.geneteka-ostatnie'),BLOK=path.join(os.homedir(),'.geneteka-praca');
 class Stop extends Error{}
 const spij=ms=>new Promise(r=>setTimeout(r,ms)),RODZ={urodzenia:'B',sluby:'S',zgony:'D'};
 
-const NAGŁÓWKI={'User-Agent':'moi-przodkowie/1.0 (wolny automat, 1 zapytanie na 120 s)','Accept':'application/json'};
+const NAGŁÓWKI={'User-Agent':'moi-przodkowie/1.0 (wolny automat, 1 zapytanie na 15 s)','Accept':'application/json'};
 
 const dtKolumny=()=>{const p=new URLSearchParams();for(let i=0;i<10;i++){const s=i<9;p.set(`columns[${i}][data]`,i);p.set(`columns[${i}][name]`,'');p.set(`columns[${i}][searchable]`,s);p.set(`columns[${i}][orderable]`,s);p.set(`columns[${i}][search][value]`,'');p.set(`columns[${i}][search][regex]`,'false')}p.set('order[0][column]','0');p.set('order[0][dir]','asc');p.set('order[1][column]','1');p.set('order[1][dir]','asc');p.set('order[2][column]','2');p.set('order[2][dir]','asc');p.set('search[value]','');p.set('search[regex]','false');return p};
 
@@ -29,7 +29,7 @@ const kontrola=async(k,kiedy)=>{const r=await szukaj(k);if(r.niepelne||r.ile!=k.
 const main=async()=>{const Q=JSON.parse(fs.readFileSync(path.join(D,'zapytania.json'),'utf8'));if(!Q.kontrola?.oczekiwane)throw new Stop('zapytania.json: potrzebna kontrola z polem „oczekiwane"');
  for(const z of[Q.kontrola,...Q.zapytania]){if(!RODZ[z.rodzaj]||!/^\d\d[a-z]{2}$/.test(z.woj||''))throw new Stop('każde zapytanie: rodzaj (urodzenia, sluby, zgony) i woj, np. 13sk');if((z.nazwisko||'').length<2)throw new Stop('każde zapytanie musi mieć nazwisko')}
  fs.mkdirSync(W,{recursive:true});const klucz=z=>crypto.createHash('sha256').update(adres(z,0,1)+(z.max||500)).digest('hex').slice(0,12),nowe=Q.zapytania.filter(z=>!fs.existsSync(path.join(W,klucz(z)+'.json')));
- if(!nowe.length)return console.log('Wszystko już sprawdzone.');console.log(`Nowych zapytań: ${nowe.length}, najkrócej ${(nowe.length+1)*2} minut.`);
+ if(!nowe.length)return console.log('Wszystko już sprawdzone.');const min=Math.ceil((nowe.length+1)*16/60);console.log(`Nowych zapytań: ${nowe.length}, najkrócej ${min} min.`);
  const swieze=[],reczne=[];try{await kontrola(Q.kontrola,'na początku');for(const z of nowe){const r=await szukaj(z),f=path.join(W,klucz(z)+'.json');fs.writeFileSync(f+'.niepewne',JSON.stringify({kiedy:new Date().toISOString(),zapytanie:z,link:linkWww(z),...r},null,1));swieze.push(f);if(r.niepelne)reczne.push(`- [ ] ${z.rodzaj} ${[z.imie,z.nazwisko,z.nazwisko2&&'+ '+z.nazwisko2].filter(Boolean).join(' ')} ${z.od||''}-${z.do||''}: jest ${r.ile}, automat dostał ${r.wiersze.length}. ${linkWww(z)}`);console.log(`${z.rodzaj} ${z.nazwisko}${z.nazwisko2?' + '+z.nazwisko2:''}: ${r.ile}${r.wiersze.length<r.ile?`, pobrano ${r.wiersze.length}${r.niepelne?' (NIEPEŁNE, otwórz ręcznie)':''}`:''}`)}
   await kontrola(Q.kontrola,'na końcu');for(const f of swieze)fs.renameSync(f+'.niepewne',f);if(reczne.length)fs.appendFileSync(path.join(D,'DO-OTWARCIA.md'),reczne.join('\n')+'\n');console.log('Gotowe, wyniki w '+W+(reczne.length?`. Do otwarcia ręcznie: ${reczne.length}, lista w DO-OTWARCIA.md`:''))}catch(e){if(swieze.length)console.error('Wyniki z tej sesji zostały jako .niepewne.');throw e}};
 

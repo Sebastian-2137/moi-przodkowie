@@ -59,7 +59,7 @@ Czyta `moje-drzewo/zapytania.json`, wyniki zapisuje w `moje-drzewo/wyniki/`:
 ```
 
 - **Kontrola** to wyszukiwanie, którego wynik sprawdzasz najpierw sam w przeglądarce. `oczekiwane` to liczba wierszy.
-- Między zapytaniami jest 120 sekund, bo o tyle prosi [robots.txt Geneteki](https://geneteka.genealodzy.pl/robots.txt). 30 zapytań to ponad godzina, więc zostaw go w tle.
+- Między zapytaniami jest 15 sekund. 30 zapytań to ok. 8 minut.
 - Automat porównuje liczbę wierszy z licznikiem. Gdy pobrał np. 7 z 92, pisze „NIEPEŁNE” i zapisuje link w `DO-OTWARCIA.md`. Kliknij go, a zobaczysz całą listę w przeglądarce.
 - Gdy automat stanie, AI pyta, czy szukać dalej. Po trzech próbach bez niczego nowego pisze, czego potrzeba do dalszego szukania.
 - Przy błędzie, blokadzie albo niezgodnej kontroli automat się zatrzymuje. Nie obchodź tego.
@@ -74,7 +74,7 @@ Wklej do Claude Code:
 
 ```text
 Użyj stealth browsera. Otwórz <link do wyszukiwania>, poczekaj na tabelę i odczytaj wiersze.
-Jedna karta, co najmniej 120 sekund między stronami Geneteki. Zacznij i skończ zapytaniem kontrolnym.
+Jedna karta, co najmniej 15 sekund między stronami Geneteki. Zacznij i skończ zapytaniem kontrolnym.
 Porównaj liczbę wierszy z licznikiem na stronie. Przy kodzie 403 lub 429, captchy
 albo brakujących wierszach przestań i daj mi link do otwarcia ręcznie.
 ```
