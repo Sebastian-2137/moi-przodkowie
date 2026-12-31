@@ -1,4 +1,4 @@
-// English version of the tree page. Each pair is [Polish text in szablon.html, English text].
+// English version of the tree page. Each pair is [Polish text in template.html, English text].
 // The generator stops if a phrase is no longer in the template, so nothing stays untranslated by accident.
 module.exports=[
 ['<html lang="pl">','<html lang="en">'],

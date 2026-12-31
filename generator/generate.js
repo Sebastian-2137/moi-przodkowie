@@ -1,28 +1,37 @@
 #!/usr/bin/env node
-// node generator/generuj.js <folder> [html|pwa|artefakt|wszystko]
-// Reads <folder>/drzewo.json and <folder>/skany/, writes the finished tree to <folder>/gotowe/. No libraries needed.
+// node generator/generate.js <folder> [html|pwa|artifact|all]
+// Reads <folder>/tree.json and <folder>/scans/, writes the finished tree to <folder>/output/. No libraries needed.
+// The older Polish names (drzewo.json, skany/, -strona.jpg, artefakt, wszystko) still work.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
 const treeDir = path.resolve(process.argv[2] || '.');
-const format = process.argv[3] || 'wszystko';
-const outDir = path.join(treeDir, 'gotowe');
+const OLD_FORMATS = { artefakt: 'artifact', wszystko: 'all' };
+const requestedFormat = process.argv[3] || 'all';
+const format = OLD_FORMATS[requestedFormat] || requestedFormat;
+const outDir = path.join(treeDir, 'output');
+
+// The new name, unless only the old one exists
+const pickName = (name, oldName) =>
+  !fs.existsSync(path.join(treeDir, name)) && fs.existsSync(path.join(treeDir, oldName)) ? oldName : name;
+const treeFile = pickName('tree.json', 'drzewo.json');
+const scansFolder = pickName('scans', 'skany');
 
 const fail = messages => {
   console.error('NOT BUILT:\n- ' + [...new Set(messages)].join('\n- '));
   process.exit(1);
 };
 
-if (!['html', 'pwa', 'artefakt', 'wszystko'].includes(format)) {
-  fail(['format must be: html, pwa, artefakt or wszystko (all)']);
+if (!['html', 'pwa', 'artifact', 'all'].includes(format)) {
+  fail(['format must be: html, pwa, artifact or all']);
 }
 
 let tree;
 try {
-  tree = JSON.parse(fs.readFileSync(path.join(treeDir, 'drzewo.json'), 'utf8'));
+  tree = JSON.parse(fs.readFileSync(path.join(treeDir, treeFile), 'utf8'));
 } catch (e) {
-  fail(['drzewo.json: ' + e.message]);
+  fail([treeFile + ': ' + e.message]);
 }
 if (![undefined, 'pl', 'en'].includes(tree.jezyk)) {
   fail(['"jezyk" (language) must be pl or en']);
@@ -44,11 +53,11 @@ const escapeHtml = value => {
   return value;
 };
 
-// Values in drzewo.json -> one-letter codes used by szablon.html
+// Values in tree.json -> one-letter codes used by template.html
 const CERTAINTY_CODES = { skan: 's', indeks: 'i', prawdopodobne: 'b', rodzina: 'r' };
 const RECORD_TYPE_CODES = { chrzest: 'U', slub: 'M', zgon: 'Z', inne: 'I' };
 
-// CFG, P, A, RZEKI, WSIE, OS, HI and SKANY are the constants that szablon.html reads. Their names and keys must match it.
+// CFG, P, A, RZEKI, WSIE, OS, HI and SKANY are the constants that template.html reads. Their names and keys must match it.
 
 // ---------- people ----------
 const sourcePeople = tree.osoby || {};
@@ -114,7 +123,7 @@ const checkPeople = (ids, where) => (ids || []).map(id => {
 
 // ---------- records and scans ----------
 const scanFiles = {}; // scan id -> path of the .jpg
-const scanPath = id => path.join(treeDir, 'skany', id + '.jpg');
+const scanPath = id => path.join(treeDir, scansFolder, id + '.jpg');
 
 const A = (tree.akty || []).map(record => {
   const where = `record "${record.id}"`;
@@ -127,13 +136,13 @@ const A = (tree.akty || []).map(record => {
   if (record.skan === true) {
     if (!record.tlumaczenie) errors.push(`${where}: scan without "tlumaczenie" (translation)`);
     if (!fs.existsSync(scanPath(record.id))) {
-      errors.push(`${where}: missing file skany/${record.id}.jpg`);
+      errors.push(`${where}: missing file ${scansFolder}/${record.id}.jpg`);
     } else {
       scanFiles[record.id] = scanPath(record.id);
       scanState = 2;
-      const pageId = record.id + '-strona';
-      if (fs.existsSync(scanPath(pageId))) {
-        scanFiles[pageId] = scanPath(pageId);
+      const pageFile = [record.id + '-page', record.id + '-strona'].map(scanPath).find(file => fs.existsSync(file));
+      if (pageFile) {
+        scanFiles[record.id + '-strona'] = pageFile; // template.html looks for this key
         scanState = 1;
       }
     }
@@ -270,10 +279,10 @@ const renderPage = (scanSources, headExtra) => {
     DANE: 'const ' + Object.entries(constants).map(([name, value]) => `${name}=${toJs(value)}`).join(',') + ';',
   };
 
-  let template = fs.readFileSync(path.join(__dirname, 'szablon.html'), 'utf8');
+  let template = fs.readFileSync(path.join(__dirname, 'template.html'), 'utf8');
   if (isEnglish) {
     for (const [polish, english] of require('./en.js')) {
-      if (!template.includes(polish)) fail([`en.js: phrase not found in szablon.html: ${polish}`]);
+      if (!template.includes(polish)) fail([`en.js: phrase not found in template.html: ${polish}`]);
       template = template.split(polish).join(english);
     }
   }
@@ -295,13 +304,13 @@ const writeOutput = (name, text) => {
   fs.writeFileSync(file, text);
   console.log(`${path.relative(process.cwd(), file)}  ${(Buffer.byteLength(text) / 1048576).toFixed(2)} MB`);
 };
-const wants = name => format == name || format == 'wszystko';
+const wants = name => format == name || format == 'all';
 
 // ---------- html ----------
-if (wants('html')) writeOutput('drzewo.html', renderSingleFile());
+if (wants('html')) writeOutput('tree.html', renderSingleFile());
 
-// ---------- artefakt ----------
-if (wants('artefakt')) {
+// ---------- artifact ----------
+if (wants('artifact')) {
   const page = renderSingleFile();
   const scanCount = Object.keys(scanFiles).length;
   if (Buffer.byteLength(page) > 16 * 1048576) {
@@ -310,19 +319,21 @@ if (wants('artefakt')) {
   if (scanCount > 200) {
     notes.push(`the artifact has ${scanCount} scans in one file and may not be shareable outside your account`);
   }
-  writeOutput('artefakt.html', page);
+  writeOutput('artifact.html', page);
 }
 
 // ---------- pwa ----------
 if (wants('pwa')) {
   const pwaDir = path.join(outDir, 'pwa');
-  const icons = ['ikona.svg', 'ikona-192.png', 'ikona-512.png'];
-  const scanUrls = Object.fromEntries(Object.keys(scanFiles).map(id => [id, `skany/${id}.jpg`]));
+  const icons = ['icon.svg', 'icon-192.png', 'icon-512.png'];
+  const scanUrls = Object.fromEntries(
+    Object.keys(scanFiles).map(id => [id, `scans/${id.replace(/-strona$/, '-page')}.jpg`]),
+  );
   fs.rmSync(pwaDir, { recursive: true, force: true });
 
   const headExtra = '\n<link rel="manifest" href="manifest.webmanifest">'
-    + '<link rel="icon" href="ikona.svg">'
-    + '<link rel="apple-touch-icon" href="ikona-192.png">'
+    + '<link rel="icon" href="icon.svg">'
+    + '<link rel="apple-touch-icon" href="icon-192.png">'
     + '<meta name="theme-color" content="#f8f7f2">';
   const registerWorker = '<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))'
     + 'navigator.serviceWorker.register("sw.js").catch(()=>{})</script>';
@@ -338,12 +349,12 @@ if (wants('pwa')) {
     display: 'standalone',
     background_color: '#f8f7f2',
     theme_color: '#f8f7f2',
-    icons: [192, 512].map(size => ({ src: `ikona-${size}.png`, sizes: `${size}x${size}`, type: 'image/png' })),
+    icons: [192, 512].map(size => ({ src: `icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png' })),
   }));
 
   for (const icon of icons) fs.copyFileSync(path.join(__dirname, icon), path.join(pwaDir, icon));
-  fs.mkdirSync(path.join(pwaDir, 'skany'), { recursive: true });
-  for (const id in scanFiles) fs.copyFileSync(scanFiles[id], path.join(pwaDir, 'skany', id + '.jpg'));
+  fs.mkdirSync(path.join(pwaDir, 'scans'), { recursive: true });
+  for (const id in scanFiles) fs.copyFileSync(scanFiles[id], path.join(pwaDir, scanUrls[id]));
 
   // The cache name changes whenever the page or a scan changes.
   const hash = crypto.createHash('sha256').update(page);

@@ -1,6 +1,6 @@
 # How to find your ancestors
 
-**English** · [Polski](PORADNIK.md)
+**English** · [Polski](GUIDE.pl.md)
 
 A guide for people and for AI.
 
@@ -11,7 +11,7 @@ A guide for people and for AI.
 3. Find a **marriage**. It usually names both sets of parents, so it gives up to four new people at once.
 4. From the marriage go to the baptisms, then to the parents' marriage, and repeat.
 5. An index only points to a record. **The record is the proof**, meaning a scan you have read or a certificate.
-6. Save every result in `LINIA.md` right away, including empty ones.
+6. Save every result in `NOTES.md` right away, including empty ones.
 7. A matching first name and surname are not enough. Don't put a doubtful person on the tree.
 
 ## 2. Rules
@@ -138,7 +138,7 @@ Good for village history, lists of parishes and rare surnames. For ordinary fami
 There are two ways. Both give an index result, and only the record is proof.
 
 - **By hand:** open the link, select the whole page, paste it into the AI chat.
-- **By script:** `automat/geneteka.js`, one query every 15 seconds. See the README.
+- **By script:** `scripts/geneteka.js`, one query every 15 seconds. See the README.
 
 A search address starts with `https://geneteka.genealodzy.pl/index.php?op=gt&lang=pol` and continues with:
 
@@ -173,7 +173,7 @@ Region codes: 01ds Lower Silesia, 02kp Kuyavia-Pomerania, 03lb Lublin, 04ls Lubu
 - Banns and marriage supplements (alegata) exist separately. The supplements sometimes contain copies of baptisms and of the parents' deaths.
 - A crop can cut off the edge of a record. Always keep the whole page too.
 
-**File names:** `zrodla/<parish-year>/akt-<number>-<surnames>.jpg`, and the whole page separately.
+**File names:** `sources/<parish-year>/record-<number>-<surnames>.jpg`, and the whole page separately.
 
 ## 8. How to read records
 
@@ -280,14 +280,14 @@ This is the most common reason why "there's nothing". Kowalski may have been wri
 ## 13. How to keep notes
 
 ```
-moje-drzewo/
-  LINIA.md         everything known, including empty results
-  drzewo.json      data for the tree generator
-  zapytania.json   queries for the Geneteka script
-  skany/           <record id>.jpg and <record id>-strona.jpg
+my-tree/
+  NOTES.md         everything known, including empty results
+  tree.json      data for the tree generator
+  queries.json   queries for the Geneteka script
+  scans/           <record id>.jpg and <record id>-page.jpg
 ```
 
-**`LINIA.md` template**
+**`NOTES.md` template**
 
 ```markdown
 # The <surname> family, <place>

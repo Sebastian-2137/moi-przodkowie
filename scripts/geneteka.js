@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// node automat/geneteka.js <folder>
-// Reads <folder>/zapytania.json, sends Geneteka one query every 15 seconds and saves results in <folder>/wyniki/.
+// node scripts/geneteka.js <folder>
+// Reads <folder>/queries.json, sends Geneteka one query every 15 seconds and saves results in <folder>/results/. The older names (zapytania.json, wyniki/, DO-OTWARCIA.md) still work.
 // Do not shorten the delay and do not run several copies at once.
 const fs=require('fs'),path=require('path'),os=require('os'),crypto=require('crypto');
-const PRZERWA=15500,D=path.resolve(process.argv[2]||'.'),W=path.join(D,'wyniki'),ZEGAR=path.join(os.homedir(),'.geneteka-ostatnie'),BLOK=path.join(os.homedir(),'.geneteka-praca');
+const PRZERWA=15500,D=path.resolve(process.argv[2]||'.'),pickName=(name,oldName)=>!fs.existsSync(path.join(D,name))&&fs.existsSync(path.join(D,oldName))?oldName:name,QUERIES_FILE=pickName('queries.json','zapytania.json'),TO_OPEN_FILE=pickName('TO-OPEN.md','DO-OTWARCIA.md'),W=path.join(D,pickName('results','wyniki')),ZEGAR=path.join(os.homedir(),'.geneteka-ostatnie'),BLOK=path.join(os.homedir(),'.geneteka-praca');
 class Stop extends Error{}
 const spij=ms=>new Promise(r=>setTimeout(r,ms)),RODZ={urodzenia:'B',sluby:'S',zgony:'D'};
 
@@ -26,12 +26,12 @@ const szukaj=async z=>{const w=[];let ile=null,draw=0;const max=z.max||500;do{dr
 
 const kontrola=async(k,kiedy)=>{const r=await szukaj(k);if(r.niepelne||r.ile!=k.oczekiwane||(k.zawiera||[]).some(s=>!JSON.stringify(r.wiersze).includes(s)))throw new Stop(`control query ${kiedy} does not match: ${r.ile} rows, expected ${k.oczekiwane}`);console.log(`control query ${kiedy}: OK (${r.ile})`)};
 
-const main=async()=>{const Q=JSON.parse(fs.readFileSync(path.join(D,'zapytania.json'),'utf8'));if(!Q.kontrola?.oczekiwane)throw new Stop('zapytania.json: a "kontrola" query with an "oczekiwane" field is required');
+const main=async()=>{const Q=JSON.parse(fs.readFileSync(path.join(D,QUERIES_FILE),'utf8'));if(!Q.kontrola?.oczekiwane)throw new Stop(QUERIES_FILE+': a "kontrola" query with an "oczekiwane" field is required');
  for(const z of[Q.kontrola,...Q.zapytania]){if(!RODZ[z.rodzaj]||!/^\d\d[a-z]{2}$/.test(z.woj||''))throw new Stop('every query needs "rodzaj" (urodzenia, sluby, zgony) and "woj", e.g. 13sk');if((z.nazwisko||'').length<2)throw new Stop('every query needs "nazwisko" (surname)')}
  fs.mkdirSync(W,{recursive:true});const klucz=z=>crypto.createHash('sha256').update(adres(z,0,1)+(z.max||500)).digest('hex').slice(0,12),nowe=Q.zapytania.filter(z=>!fs.existsSync(path.join(W,klucz(z)+'.json')));
  if(!nowe.length)return console.log('Everything has already been checked.');const min=Math.ceil((nowe.length+1)*16/60);console.log(`New queries: ${nowe.length}, at least ${min} min.`);
- const swieze=[],reczne=[];try{await kontrola(Q.kontrola,'at the start');for(const z of nowe){const r=await szukaj(z),f=path.join(W,klucz(z)+'.json');fs.writeFileSync(f+'.niepewne',JSON.stringify({kiedy:new Date().toISOString(),zapytanie:z,link:linkWww(z),...r},null,1));swieze.push(f);if(r.niepelne)reczne.push(`- [ ] ${z.rodzaj} ${[z.imie,z.nazwisko,z.nazwisko2&&'+ '+z.nazwisko2].filter(Boolean).join(' ')} ${z.od||''}-${z.do||''}: ${r.ile} exist, the script got ${r.wiersze.length}. ${linkWww(z)}`);console.log(`${z.rodzaj} ${z.nazwisko}${z.nazwisko2?' + '+z.nazwisko2:''}: ${r.ile}${r.wiersze.length<r.ile?`, fetched ${r.wiersze.length}${r.niepelne?' (INCOMPLETE, open by hand)':''}`:''}`)}
-  await kontrola(Q.kontrola,'at the end');for(const f of swieze)fs.renameSync(f+'.niepewne',f);if(reczne.length)fs.appendFileSync(path.join(D,'DO-OTWARCIA.md'),reczne.join('\n')+'\n');console.log('Done, results in '+W+(reczne.length?`. To open by hand: ${reczne.length}, list in DO-OTWARCIA.md`:''))}catch(e){if(swieze.length)console.error('Results from this session were kept as .niepewne (unconfirmed).');throw e}};
+ const swieze=[],reczne=[];try{await kontrola(Q.kontrola,'at the start');for(const z of nowe){const r=await szukaj(z),f=path.join(W,klucz(z)+'.json');fs.writeFileSync(f+'.unconfirmed',JSON.stringify({kiedy:new Date().toISOString(),zapytanie:z,link:linkWww(z),...r},null,1));swieze.push(f);if(r.niepelne)reczne.push(`- [ ] ${z.rodzaj} ${[z.imie,z.nazwisko,z.nazwisko2&&'+ '+z.nazwisko2].filter(Boolean).join(' ')} ${z.od||''}-${z.do||''}: ${r.ile} exist, the script got ${r.wiersze.length}. ${linkWww(z)}`);console.log(`${z.rodzaj} ${z.nazwisko}${z.nazwisko2?' + '+z.nazwisko2:''}: ${r.ile}${r.wiersze.length<r.ile?`, fetched ${r.wiersze.length}${r.niepelne?' (INCOMPLETE, open by hand)':''}`:''}`)}
+  await kontrola(Q.kontrola,'at the end');for(const f of swieze)fs.renameSync(f+'.unconfirmed',f);if(reczne.length)fs.appendFileSync(path.join(D,TO_OPEN_FILE),reczne.join('\n')+'\n');console.log('Done, results in '+W+(reczne.length?`. To open by hand: ${reczne.length}, list in ${TO_OPEN_FILE}`:''))}catch(e){if(swieze.length)console.error('Results from this session were kept as .unconfirmed.');throw e}};
 
 let moj=false;const zwolnij=()=>{if(moj)try{fs.unlinkSync(BLOK)}catch{}};process.on('exit',zwolnij);for(const s of['SIGINT','SIGTERM'])process.on(s,()=>process.exit(130));
 (async()=>{try{fs.writeFileSync(BLOK,String(process.pid),{flag:'wx'});moj=true}catch{throw new Stop(`the script is already running (if you are sure it is not, delete ${BLOK})`)}await main()})().catch(e=>{console.error('STOP: '+e.message+(e instanceof Stop?'\nDo not retry right away and do not bypass a block. Check in a normal browser.':''));process.exitCode=1});

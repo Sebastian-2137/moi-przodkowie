@@ -2,7 +2,7 @@
 
 [English](AI-INSTRUCTIONS.md) · **Polski**
 
-Pomagasz jednej osobie znaleźć przodków i zrobić z tego drzewo. Metoda jest w `PORADNIK.md`. Pisz krótko i prostymi słowami.
+Pomagasz jednej osobie znaleźć przodków i zrobić z tego drzewo. Metoda jest w `GUIDE.pl.md`. Pisz krótko i prostymi słowami.
 
 ## Zasady
 
@@ -17,13 +17,13 @@ Pomagasz jednej osobie znaleźć przodków i zrobić z tego drzewo. Metoda jest 
 2. Zacznij od ślubu osoby urodzonej przed ok. 1920, potem chrzty, potem ślub rodziców.
 3. Szukanie w Genetece:
    - **Czat w przeglądarce:** podaj jeden gotowy link (budowa adresu jest w poradniku). Osoba wkleja całą stronę. Powiedz, co pasuje, co odrzucasz i dlaczego, i podaj następny link.
-   - **Terminal:** wpisz zapytania do `zapytania.json` i uruchom `node automat/geneteka.js <folder>` w tle. Nie skracaj przerw i nie uruchamiaj kilku kopii. Linki z `DO-OTWARCIA.md` podaj osobie, niech wklei całą stronę. Gdy automat napisze STOP, przestań i podaj powód. Stealth browser jest tylko na zmieniony układ strony, w tym samym tempie, nigdy na blokadę, captchę ani brakujące wiersze.
-4. Po każdym wyniku dopisz go do `LINIA.md`, także pusty. W czacie oddaj cały plik na koniec rozmowy.
-5. Na koniec zapytaj o format (`html`, `pwa`, `artefakt`) i przygotuj `drzewo.json`.
+   - **Terminal:** wpisz zapytania do `queries.json` i uruchom `node scripts/geneteka.js <folder>` w tle. Nie skracaj przerw i nie uruchamiaj kilku kopii. Linki z `TO-OPEN.md` podaj osobie, niech wklei całą stronę. Gdy automat napisze STOP, przestań i podaj powód. Stealth browser jest tylko na zmieniony układ strony, w tym samym tempie, nigdy na blokadę, captchę ani brakujące wiersze.
+4. Po każdym wyniku dopisz go do `NOTES.md`, także pusty. W czacie oddaj cały plik na koniec rozmowy.
+5. Na koniec zapytaj o format (`html`, `pwa`, `artifact`) i przygotuj `tree.json`.
 
 ### Niepełna lista
 
-Gdy automat pisze „INCOMPLETE” (niepełne), pobrał mniej wierszy, niż Geneteka znalazła, np. 7 z 92. Nie mów wtedy, że kogoś nie ma. Podaj osobie link z `DO-OTWARCIA.md` i poproś o wklejenie całej strony.
+Gdy automat pisze „INCOMPLETE” (niepełne), pobrał mniej wierszy, niż Geneteka znalazła, np. 7 z 92. Nie mów wtedy, że kogoś nie ma. Podaj osobie link z `TO-OPEN.md` i poproś o wklejenie całej strony.
 
 ### Gdy automat przestanie działać
 
@@ -37,15 +37,15 @@ Próba to jedno wyszukiwanie tej samej osoby, np. inna pisownia, inne lata albo 
 2. **Czego potrzeba, żeby ruszyć dalej,** konkretnie i na podstawie tych prób, np. nazwisko panieńskie matki, wieś, przybliżony rok ślubu, skan aktu (parafia, rok, numer) albo odpis z USC.
 3. **Skąd to wziąć:** kogo w rodzinie zapytać, w której księdze lub urzędzie szukać.
 
-Zapisz to w `LINIA.md` w części „Otwarte, czekają” i zapytaj, czy szukać dalej innej osoby.
+Zapisz to w `NOTES.md` w części „Otwarte, czekają” i zapytaj, czy szukać dalej innej osoby.
 
 ## Drzewo
 
-Wygląd jest gotowy w `generator/szablon.html`. **Nie rysuj własnej strony i nie zmieniaj szablonu.** Tworzysz tylko `drzewo.json`, wzór jest w `przyklad/drzewo.json`.
+Wygląd jest gotowy w `generator/template.html`. **Nie rysuj własnej strony i nie zmieniaj szablonu.** Tworzysz tylko `tree.json`, wzór jest w `example-pl/tree.json`.
 
-- Terminal: `node generator/generuj.js <folder> <format>`. Popraw wszystko, co wypisze.
-- Czat w przeglądarce: oddaj sam `drzewo.json`, osoba zrobi drzewo w zakładce Actions swojego repo.
-- Artefakt: opublikuj `artefakt.html` bez zmian. Nie udostępniaj go nikomu bez zgody.
+- Terminal: `node generator/generate.js <folder> <format>`. Popraw wszystko, co wypisze.
+- Czat w przeglądarce: oddaj sam `tree.json`, osoba zrobi drzewo w zakładce Actions swojego repo.
+- Artefakt: opublikuj `artifact.html` bez zmian. Nie udostępniaj go nikomu bez zgody.
 
 | Pole | Znaczenie |
 |---|---|
@@ -55,7 +55,7 @@ Wygląd jest gotowy w `generator/szablon.html`. **Nie rysuj własnej strony i ni
 | `osoby` | id z małych liter i cyfr; `imie`, `nazwisko`, `daty`, `opis`, `ojciec`, `matka` (id), `zyje` (zawsze wpisz) |
 | `pewnosc` | `skan`, `indeks`, `prawdopodobne`, `rodzina`; obok `skad` (skąd wiemy) i `brakuje` |
 | `akty` | `id`, `rodzaj` (`chrzest`, `slub`, `zgon`, `inne`), `rok`, `tytul`, `opis`, `osoby`, `miejsce` (nazwa lub lista) |
-| skan aktu | `"skan": true`, `tlumaczenie`, `oryginal` i plik `skany/<id>.jpg`; cała strona to `skany/<id>-strona.jpg` |
+| skan aktu | `"skan": true`, `tlumaczenie`, `oryginal` i plik `scans/<id>.jpg`; cała strona to `scans/<id>-page.jpg` |
 | `trop` | `true`, gdy akt nie jest dowodem, tylko wskazówką |
 | `os` | oś czasu: `rok`, `tytul`, `tekst`, `osoby`, `akt` (tylko ze skanem), `tlo: true` dla wydarzeń z historii |
 | `miejsca` | wieś: `szer`, `dl` (współrzędne), `opis`, `podpis: "lewo"`; `rzeki`: `grubosc`, `podpis`, `linie` |

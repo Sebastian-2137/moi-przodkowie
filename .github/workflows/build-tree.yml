@@ -2,20 +2,20 @@ name: Build tree
 on:
   workflow_dispatch:
     inputs:
-      folder: {description: Folder with drzewo.json, default: moje-drzewo, required: true}
-      format: {description: "Format (wszystko = all)", type: choice, options: [html, pwa, artefakt, wszystko], default: html}
+      folder: {description: Folder with tree.json, default: my-tree, required: true}
+      format: {description: Format, type: choice, options: [html, pwa, artifact, all], default: html}
 permissions: {contents: read}
 jobs:
-  drzewo:
+  tree:
     runs-on: ubuntu-latest
     steps:
       # Anyone who can see the repo can see the finished tree, so in a public repo only the examples work.
-      - if: ${{ !github.event.repository.private && inputs.folder != 'example' && inputs.folder != 'przyklad' }}
+      - if: ${{ !github.event.repository.private && inputs.folder != 'example' && inputs.folder != 'example-pl' }}
         run: echo "::error::This repo is public. Make it private before you build your family's tree." && exit 1
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: node generator/generuj.js "$FOLDER" "$FORMAT"
+      - run: node generator/generate.js "$FOLDER" "$FORMAT"
         env: {FOLDER: "${{ inputs.folder }}", FORMAT: "${{ inputs.format }}"}
       - uses: actions/upload-artifact@v4
-        with: {name: gotowe-drzewo, path: "${{ inputs.folder }}/gotowe", retention-days: 3}
+        with: {name: finished-tree, path: "${{ inputs.folder }}/output", retention-days: 3}

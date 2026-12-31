@@ -1,4 +1,9 @@
 .DS_Store
+**/output/
+**/results/
+**/TO-OPEN.md
+**/*.local.js
+# older Polish names
 **/gotowe/
 **/wyniki/
 **/DO-OTWARCIA.md

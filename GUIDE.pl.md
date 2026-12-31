@@ -11,7 +11,7 @@ Poradnik dla człowieka i dla AI.
 3. Znajdź **ślub**. Zwykle podaje rodziców obojga, więc daje do czterech nowych osób naraz.
 4. Od ślubu idź do chrztów, potem do ślubu rodziców, i tak w kółko.
 5. Indeks tylko wskazuje akt. **Dowodem jest akt**, czyli przeczytany skan albo odpis.
-6. Każdy wynik zapisz od razu w `LINIA.md`, także pusty.
+6. Każdy wynik zapisz od razu w `NOTES.md`, także pusty.
 7. Same zgodne imię i nazwisko to za mało. Wątpliwej osoby nie wpisuj na drzewo.
 
 ## 2. Zasady
@@ -138,7 +138,7 @@ Dobre do historii wsi, spisów parafii i rzadkich nazwisk. Przy zwykłych rodzin
 Są dwa sposoby. Oba dają wynik z indeksu, a dowodem jest dopiero akt.
 
 - **Ręcznie:** otwórz link, zaznacz całą stronę, wklej na czat z AI.
-- **Automatem:** `automat/geneteka.js`, jedno zapytanie na 15 sekund. Opis w README.
+- **Automatem:** `scripts/geneteka.js`, jedno zapytanie na 15 sekund. Opis w README.
 
 | Część adresu | Znaczenie |
 |---|---|
@@ -171,7 +171,7 @@ Kody województw: 01ds dolnośląskie, 02kp kujawsko-pomorskie, 03lb lubelskie, 
 - Osobno istnieją zapowiedzi i załączniki do ślubów (alegaty). W alegatach bywają odpisy chrztów i zgonów rodziców.
 - Wycinek może uciąć brzeg aktu. Zawsze zachowaj też całą stronę.
 
-**Nazwy plików:** `zrodla/<parafia-rok>/akt-<numer>-<nazwiska>.jpg` i osobno cała strona.
+**Nazwy plików:** `sources/<parafia-rok>/record-<numer>-<nazwiska>.jpg` i osobno cała strona.
 
 ## 8. Jak czytać akty
 
@@ -278,14 +278,14 @@ To najczęstszy powód, że „nic nie ma”. Nazwisko Kowalski mogło być zapi
 ## 13. Jak zapisywać
 
 ```
-moje-drzewo/
-  LINIA.md         wszystko, co wiadomo, także puste wyniki
-  drzewo.json      dane do wygenerowania drzewa
-  zapytania.json   lista dla automatu Geneteki
-  skany/           <id aktu>.jpg i <id aktu>-strona.jpg
+my-tree/
+  NOTES.md         wszystko, co wiadomo, także puste wyniki
+  tree.json      dane do wygenerowania drzewa
+  queries.json   lista dla automatu Geneteki
+  scans/           <id aktu>.jpg i <id aktu>-page.jpg
 ```
 
-**Szablon `LINIA.md`**
+**Szablon `NOTES.md`**
 
 ```markdown
 # Rodzina <nazwisko>, <miejsce>
