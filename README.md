@@ -1,55 +1,71 @@
-# Moi przodkowie
+# Moi przodkowie (My Ancestors)
 
-> **In English:** a template for finding Polish ancestors with AI and turning them into a family tree (HTML, PWA or Claude artifact). The guide is in Polish, but you can ask your AI to work with you in English.
+**English** · [Polski](README.pl.md)
 
-Poradnik szukania przodków, wolny automat do Geneteki i generator drzewa. Drzewo powstaje w jednym z trzech formatów, zawsze z tym samym wyglądem.
+Find your Polish ancestors with AI and turn them into a family tree. This repo has a research guide, a slow script for Geneteka (the main free index of Polish parish and civil records) and a tree generator. The tree comes in one of three formats and always looks the same.
 
-| Format | Co dostajesz | Dla kogo |
+| Format | What you get | Best for |
 |---|---|---|
-| `html` | jeden plik `drzewo.html` ze skanami w środku | do wysłania rodzinie, otwiera się bez internetu |
-| `artefakt` | jeden plik `artefakt.html` | do opublikowania w Claude, na początku prywatnie |
-| `pwa` | folder, który po umieszczeniu na stronie da się zainstalować na telefonie | dla osób z własnym hostingiem |
+| `html` | one `drzewo.html` file with the scans inside | sending to family, opens offline |
+| `artefakt` | one `artefakt.html` file | publishing in Claude, private at first |
+| `pwa` | a folder that can be installed on a phone once it is hosted | people with their own hosting |
 
-## Mam tylko przeglądarkę
+You don't need to know Polish. The AI can read the Polish, Latin, Russian and German records with you, but check its reading of names and dates against the scan.
 
-1. Kliknij **Use this template → Create a new repository** i wybierz **Private**. Nie używaj „Fork”, bo kopia będzie publiczna.
-2. Otwórz czat z AI, wgraj [INSTRUKCJA-DLA-AI.md](INSTRUKCJA-DLA-AI.md) i [PORADNIK.md](PORADNIK.md), napisz, co wiesz o rodzinie.
-3. AI podaje linki do Geneteki. Otwierasz je, kopiujesz całą stronę i wklejasz na czat.
-4. AI oddaje plik `drzewo.json`. W swoim repo utwórz go jako `moje-drzewo/drzewo.json`. Skany wgraj do `moje-drzewo/skany/`.
-5. Zakładka **Actions → Zrób drzewo → Run workflow**, wybierz format. Po chwili na dole strony uruchomienia jest plik `gotowe-drzewo` do pobrania.
+## I only have a browser
 
-## Mam Claude Code albo terminal
+1. Click **Use this template → Create a new repository** and choose **Private**. Don't use "Fork", because the copy would be public.
+2. Open an AI chat, upload [AI-INSTRUCTIONS.md](AI-INSTRUCTIONS.md) and [GUIDE.md](GUIDE.md), and write what you know about your family.
+3. The AI gives you Geneteka links. Open them, copy the whole page and paste it into the chat.
+4. The AI gives you a `drzewo.json` file. Add it to your repo as `moje-drzewo/drzewo.json`. Upload scans to `moje-drzewo/skany/`.
+5. Go to **Actions → Build tree → Run workflow** and choose a format. After a moment, the `gotowe-drzewo` file appears at the bottom of the run page, ready to download.
 
-Potrzebny jest Node 20 lub nowszy, bez żadnych bibliotek.
+## I have Claude Code or a terminal
+
+You need Node 20 or newer and no libraries.
 
 ```bash
-node generator/generuj.js przyklad            # wszystkie formaty
-node generator/generuj.js moje-drzewo html    # tylko jeden
+node generator/generuj.js example             # all formats
+node generator/generuj.js moje-drzewo html    # just one
 ```
 
-Wynik jest w `<folder>/gotowe/`.
+The result is in `<folder>/gotowe/`. For a tree page in English, put `"jezyk": "en"` in `drzewo.json`, as in [example/drzewo.json](example/drzewo.json).
 
-### Skill `/przodkowie` w Claude Code
+### The `/przodkowie` skill in Claude Code
 
-Pobierz swoje repo, otwórz w jego folderze Claude Code (`claude`) i wpisz:
+Download your repo, open Claude Code in its folder (`claude`) and type:
 
 ```text
-/przodkowie Szukam rodziców pradziadka, znam jego imię, nazwisko i wieś
+/przodkowie I'm looking for my great-grandfather's parents. I know his name and village.
 ```
 
-- Wpisujesz to **raz na rozmowę**. Potem piszesz normalnie: „szukaj dalej”, „zrób drzewo w HTML”.
-- W nowej rozmowie wpisz samo `/przodkowie`. Claude przeczyta `moje-drzewo/LINIA.md` i wróci do miejsca, w którym skończyliście.
-- Skill jest w `.claude/skills/przodkowie/` i działa w folderze tego repo, bez instalowania.
+- Type it **once per conversation**. After that, write normally: "keep looking", "make the tree in HTML".
+- In a new conversation, type just `/przodkowie`. Claude reads `moje-drzewo/LINIA.md` and picks up where you stopped.
+- The skill is in `.claude/skills/przodkowie/` and works inside this repo's folder, with nothing to install.
 
-**Artefakt:** w Claude Code napisz „opublikuj `moje-drzewo/gotowe/artefakt.html` jako artefakt, bez zmian”. **PWA:** wgraj cały folder `pwa` na hosting z https. Strona na hostingu jest zwykle publiczna, więc zabezpiecz ją hasłem.
+**Artifact:** in Claude Code, write "publish `moje-drzewo/gotowe/artefakt.html` as an artifact, unchanged". **PWA:** upload the whole `pwa` folder to https hosting. Hosted pages are usually public, so protect yours with a password.
 
-## Automat do Geneteki
+## Names you will see
+
+File and field names are in Polish. These are the ones you need:
+
+| Name | Meaning |
+|---|---|
+| `moje-drzewo` | my tree, the folder for your family |
+| `drzewo.json` | tree data |
+| `LINIA.md` | research notes |
+| `zapytania.json` | queries for the script |
+| `skany`, `wyniki`, `gotowe` | scans, results, finished output |
+| `DO-OTWARCIA.md` | links to open by hand |
+| `wszystko` | all formats |
+
+## The Geneteka script
 
 ```bash
 node automat/geneteka.js moje-drzewo
 ```
 
-Czyta `moje-drzewo/zapytania.json`, wyniki zapisuje w `moje-drzewo/wyniki/`:
+It reads `moje-drzewo/zapytania.json` and saves results in `moje-drzewo/wyniki/`:
 
 ```json
 {
@@ -58,34 +74,44 @@ Czyta `moje-drzewo/zapytania.json`, wyniki zapisuje w `moje-drzewo/wyniki/`:
 }
 ```
 
-- **Kontrola** to wyszukiwanie, którego wynik sprawdzasz najpierw sam w przeglądarce. `oczekiwane` to liczba wierszy.
-- Między zapytaniami jest 15 sekund. 30 zapytań to ok. 8 minut.
-- Automat porównuje liczbę wierszy z licznikiem. Gdy pobrał np. 7 z 92, pisze „NIEPEŁNE” i zapisuje link w `DO-OTWARCIA.md`. Kliknij go, a zobaczysz całą listę w przeglądarce.
-- Gdy automat stanie, AI pyta, czy szukać dalej. Po trzech próbach bez niczego nowego pisze, czego potrzeba do dalszego szukania.
-- Przy błędzie, blokadzie albo niezgodnej kontroli automat się zatrzymuje. Nie obchodź tego.
-- Raz sprawdzone zapytanie nie jest wysyłane drugi raz.
-- Genetekę prowadzą wolontariusze Polskiego Towarzystwa Genealogicznego. Możesz ich [wesprzeć](https://genealodzy.pl/donate-pol).
+| Field | Meaning |
+|---|---|
+| `woj` | region code, listed in the [guide](GUIDE.md#6-geneteka) |
+| `rodzaj` | `urodzenia` births, `sluby` marriages, `zgony` deaths |
+| `nazwisko`, `nazwisko2` | surname, second surname |
+| `od`, `do` | from year, to year |
 
-### Gdy automat nie działa: stealth browser (Claude Code)
+- **The control query** (`kontrola`) is a search you first check yourself in a browser. `oczekiwane` is the expected number of rows.
+- There are 15 seconds between queries. 30 queries take about 8 minutes.
+- The script compares the number of rows with Geneteka's counter. If it got, say, 7 of 92, it prints "INCOMPLETE" and saves a link in `DO-OTWARCIA.md`. Open the link to see the whole list in your browser.
+- **The script often doesn't get the whole list.** In a test of 10 queries, 3 were complete and 7 had missing rows. Always check the links in `DO-OTWARCIA.md` before you decide someone isn't there.
+- The script only knows Geneteka. Other databases, such as Lubgens, BaSIA and PTG, are in the [guide](GUIDE.md) and have to be checked by hand.
+- When the script stops, the AI asks whether to keep looking. After three tries with nothing new, it tells you what it needs to go further.
+- The script stops on an error, a block or a control query that doesn't match. Don't work around this.
+- A query that has already been checked isn't sent again.
+- Geneteka is run by volunteers of the Polish Genealogical Society. You can [support them](https://genealodzy.pl/donate-pol).
 
-[stealth-browser-mcp](https://github.com/vibheksoni/stealth-browser-mcp) pozwala Claude Code obsługiwać prawdziwą przeglądarkę. Instalacja jest opisana w jego repo. Przydaje się, gdy automat pisze „odpowiedź ma nieznany układ”, bo Geneteka zmieniła stronę, albo gdy inny portal działa tylko w przeglądarce.
+### When the script doesn't work: stealth browser (Claude Code)
 
-Wklej do Claude Code:
+[stealth-browser-mcp](https://github.com/vibheksoni/stealth-browser-mcp) lets Claude Code operate a real browser. Its repo explains how to install it. It helps when the script prints "unknown response layout" because Geneteka changed its page, or when another site only works in a browser.
+
+Paste into Claude Code:
 
 ```text
-Użyj stealth browsera. Otwórz <link do wyszukiwania>, poczekaj na tabelę i odczytaj wiersze.
-Jedna karta, co najmniej 15 sekund między stronami Geneteki. Zacznij i skończ zapytaniem kontrolnym.
-Porównaj liczbę wierszy z licznikiem na stronie. Przy kodzie 403 lub 429, captchy
-albo brakujących wierszach przestań i daj mi link do otwarcia ręcznie.
+Use the stealth browser. Open <search link>, wait for the table and read the rows.
+One tab, at least 15 seconds between Geneteka pages. Start and end with the control query.
+Compare the number of rows with the counter on the page. On code 403 or 429, a captcha
+or missing rows, stop and give me a link to open by hand.
 ```
 
-To nie jest sposób na blokadę.
+This is not a way around a block.
 
-## Prywatność
+## Privacy
 
-- O osobie z `"zyje": true` w gotowym drzewie jest tylko imię i nazwisko. Tak samo, gdy w czterech najmłodszych pokoleniach nie napiszesz, czy żyje.
-- `drzewo.json` zawiera wszystko, co wpiszesz. Trzymaj go w prywatnym repo.
-- Drzewo pobiera czcionki z Google Fonts. Bez internetu użyje zwykłych.
-- Skany mają własne zasady publikacji, sprawdź je w archiwum.
+- For a person with `"zyje": true` (living), the finished tree shows only their first name and surname. The same applies to the four youngest generations if you don't say whether someone is living.
+- `drzewo.json` contains everything you type. Keep it in a private repo.
+- Check that your repo is private before you add your family's folder: nothing hides the names, scans or `LINIA.md`. Don't use `git add .` in a public repo.
+- The tree loads fonts from Google Fonts. Offline, it uses ordinary ones.
+- Scans have their own publishing rules. Check them with the archive.
 
-Rodzina w folderze `przyklad` jest zmyślona.
+The families in `example` and `przyklad` are made up.

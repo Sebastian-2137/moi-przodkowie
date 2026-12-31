@@ -1,18 +1,18 @@
 ---
 name: przodkowie
-description: Szuka przodków w polskich księgach i indeksach (Geneteka) i robi z nich drzewo genealogiczne jako HTML, PWA albo artefakt. Użyj, gdy ktoś chce znaleźć przodków, wrócić do szukania, odczytać akt albo zrobić lub zmienić drzewo rodziny.
-argument-hint: "[kogo szukać, co zrobić albo nic, żeby wrócić do pracy]"
+description: Finds Polish ancestors in registers and indexes (Geneteka) and turns them into a family tree as HTML, PWA or an artifact. Use when someone wants to find ancestors, resume the search, read an old record, or make or change a family tree. Także po polsku, gdy ktoś chce znaleźć przodków, wrócić do szukania, odczytać akt albo zrobić drzewo rodziny.
+argument-hint: "[who to find, what to do, or nothing to resume]"
 ---
 
-# Przodkowie
+# Ancestors
 
-Prośba osoby: $ARGUMENTS
+The person's request: $ARGUMENTS
 
-Ścieżki liczą się od głównego folderu tego repo.
+Reply in the person's language. Paths are relative to the root of this repo.
 
-1. Przeczytaj cały `INSTRUKCJA-DLA-AI.md` i trzymaj się go. Z `PORADNIK.md` czytaj tylko potrzebne punkty.
-2. Sprawdź, czy jest `moje-drzewo/LINIA.md`.
-   - **Jest:** przeczytaj go, powiedz w kilku zdaniach, co już wiadomo i na czym stanęło, i zaproponuj następny krok. Nie powtarzaj wyszukiwań z części „Sprawdzone”.
-   - **Nie ma:** zapytaj o rodzinę (najwyżej trzy pytania) i załóż `moje-drzewo/LINIA.md` według szablonu z poradnika.
-3. Po każdym wyniku od razu dopisz go do `moje-drzewo/LINIA.md`. Następna rozmowa zna tylko to, co jest w plikach.
-4. Drzewo rób tylko przez `node generator/generuj.js moje-drzewo <format>`.
+1. Read all of `AI-INSTRUCTIONS.md` (Polish: `INSTRUKCJA-DLA-AI.md`) and follow it. From `GUIDE.md` (Polish: `PORADNIK.md`) read only the sections you need.
+2. Check whether `moje-drzewo/LINIA.md` exists.
+   - **It does:** read it, say in a few sentences what is known and where things stopped, and suggest the next step. Don't repeat searches listed under "Checked" ("Sprawdzone").
+   - **It doesn't:** ask about the family (at most three questions) and create `moje-drzewo/LINIA.md` from the template in the guide.
+3. Add every result to `moje-drzewo/LINIA.md` right away. The next conversation knows only what is in the files.
+4. Build the tree only with `node generator/generuj.js moje-drzewo <format>`. If the person doesn't write in Polish, set `"jezyk": "en"` in `drzewo.json`.

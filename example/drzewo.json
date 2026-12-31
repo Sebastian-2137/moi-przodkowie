@@ -1,0 +1,43 @@
+{
+ "jezyk": "en",
+ "tytul": "The Example Family",
+ "logo": "The Examples",
+ "wstep": "A made-up family that shows how the tree works.",
+ "start": "ola",
+ "srodek": "Ola",
+ "przed": "Ola",
+ "droga": "Path to Ola",
+ "galezie": ["Przykładowy", "Wymysłowski", "Zmyślony", "Brzozowski"],
+ "osoby": {
+  "ola": {"imie": "Ola", "nazwisko": "Przykładowa", "zyje": true, "ojciec": "adam", "matka": "ewa"},
+  "adam": {"imie": "Adam", "nazwisko": "Przykładowy", "zyje": true, "ojciec": "jan", "matka": "maria"},
+  "ewa": {"imie": "Ewa", "nazwisko": "Zmyślona", "zyje": true, "ojciec": "piotr", "matka": "anna"},
+  "jan": {"imie": "Jan", "nazwisko": "Przykładowy", "daty": "1921–1990", "opis": "A blacksmith from First Village.", "zyje": false, "pewnosc": "rodzina", "skad": "The family remembers it this way.", "brakuje": "His birth record.", "ojciec": "walenty", "matka": "zofia"},
+  "maria": {"imie": "Maria", "nazwisko": "Wymysłowska", "daty": "1925–2001", "zyje": false, "pewnosc": "rodzina"},
+  "piotr": {"imie": "Piotr", "nazwisko": "Zmyślony", "daty": "1919–1984", "zyje": false, "pewnosc": "rodzina"},
+  "anna": {"imie": "Anna", "nazwisko": "Brzozowska", "daty": "1923–1999", "zyje": false, "pewnosc": "rodzina"},
+  "walenty": {"imie": "Walenty", "nazwisko": "Przykładowy", "daty": "b. c. 1890", "zyje": false, "pewnosc": "indeks", "skad": "Named as Jan's father in the index.", "brakuje": "A scan of the marriage record.", "ojciec": "szczepan"},
+  "zofia": {"imie": "Zofia", "nazwisko": "Niby", "daty": "b. c. 1895", "zyje": false, "pewnosc": "indeks", "skad": "Named as Jan's mother in the index.", "brakuje": "A scan of the marriage record."},
+  "szczepan": {"imie": "Szczepan", "nazwisko": "Przykładowy", "daty": "b. c. 1860", "zyje": false, "pewnosc": "prawdopodobne", "skad": "The village and age match.", "brakuje": "A record that names Walenty's parents."}
+ },
+ "akty": [
+  {"id": "1915-slub", "rodzaj": "slub", "rok": 1915, "tytul": "Walenty and Zofia", "opis": "Marriage, First Village parish, record 7", "osoby": ["walenty", "zofia"], "miejsce": "First Village", "skan": false},
+  {"id": "1921-chrzest", "rodzaj": "chrzest", "rok": 1921, "tytul": "Baptism of Jan", "opis": "Second Village parish, record 12", "osoby": ["jan", "walenty", "zofia"], "miejsce": "Second Village", "skan": false}
+ ],
+ "os": [
+  {"rok": "1915", "tytul": "A wedding", "tekst": "Walenty and Zofia married in First Village.", "osoby": ["walenty", "zofia"]}
+ ],
+ "miejsca": {
+  "First Village": {"szer": 50.8, "dl": 20.6, "opis": "The Przykładowy family lived here."},
+  "Second Village": {"szer": 50.84, "dl": 20.7, "opis": "Jan was baptized here."}
+ },
+ "historia": [
+  {"lata": "1915", "tytul": "It starts with a wedding", "tekst": [
+   "The oldest known marriage in this made-up family took place in 1915.",
+   {"ciekawostka": "A marriage record usually names the parents of both spouses."},
+   {"podtytul": "What we know so far"},
+   {"tabela": [["Year", "Event"], ["1915", "marriage of Walenty and Zofia"], ["1921", "baptism of Jan"]]}
+  ]}
+ ],
+ "rzeki": {"Struga": {"grubosc": 7, "podpis": [50.79, 20.67], "linie": [[[50.86, 20.63], [50.83, 20.65], [50.81, 20.66], [50.78, 20.66]]]}}
+}

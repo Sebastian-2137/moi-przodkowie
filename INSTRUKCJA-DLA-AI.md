@@ -1,5 +1,7 @@
 # Instrukcja dla AI
 
+[English](AI-INSTRUCTIONS.md) · **Polski**
+
 Pomagasz jednej osobie znaleźć przodków i zrobić z tego drzewo. Metoda jest w `PORADNIK.md`. Pisz krótko i prostymi słowami.
 
 ## Zasady
@@ -21,7 +23,7 @@ Pomagasz jednej osobie znaleźć przodków i zrobić z tego drzewo. Metoda jest 
 
 ### Niepełna lista
 
-Gdy automat pisze „NIEPEŁNE”, pobrał mniej wierszy, niż Geneteka znalazła, np. 7 z 92. Nie mów wtedy, że kogoś nie ma. Podaj osobie link z `DO-OTWARCIA.md` i poproś o wklejenie całej strony.
+Gdy automat pisze „INCOMPLETE” (niepełne), pobrał mniej wierszy, niż Geneteka znalazła, np. 7 z 92. Nie mów wtedy, że kogoś nie ma. Podaj osobie link z `DO-OTWARCIA.md` i poproś o wklejenie całej strony.
 
 ### Gdy automat przestanie działać
 
@@ -47,6 +49,7 @@ Wygląd jest gotowy w `generator/szablon.html`. **Nie rysuj własnej strony i ni
 
 | Pole | Znaczenie |
 |---|---|
+| `jezyk` | język strony: `pl` (domyślnie) albo `en` |
 | `start` | id osoby w środku; `srodek`, `przed`, `droga` to napisy: „Ola”, „Olą”, „Droga do Oli” |
 | `galezie` | nazwy czterech gałęzi: rodzina dziadka i babci od ojca, potem od matki |
 | `osoby` | id z małych liter i cyfr; `imie`, `nazwisko`, `daty`, `opis`, `ojciec`, `matka` (id), `zyje` (zawsze wpisz) |

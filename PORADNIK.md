@@ -1,5 +1,7 @@
 # Jak szukać przodków
 
+[English](GUIDE.md) · **Polski**
+
 Poradnik dla człowieka i dla AI.
 
 ## 1. Skrót
@@ -78,9 +80,14 @@ Sprawdź zasady każdej strony. Automat z tego repo obsługuje tylko Genetekę, 
 |---|---|
 | [Geneteka](https://geneteka.genealodzy.pl) | główny indeks urodzeń, ślubów i zgonów z całej Polski i części Kresów |
 | [Lubgens, regestry](https://regestry.lubgens.eu) | Lubelszczyzna, często z dodatkowymi uwagami i wiekiem |
+| [BaSIA](https://basia.famula.pl) | Wielkopolska |
+| [Poznan Project](https://poznan-project.psnc.pl) | śluby z XIX wieku, Wielkopolska i Kujawy |
+| [PTG](https://www.ptg.gda.pl) | Pomorze, Pomorskie Towarzystwo Genealogiczne |
 | [wolyn-metryki.pl](https://wolyn-metryki.pl) | Wołyń |
 | [mabgen.pl](https://mabgen.pl) | Lubelszczyzna: spisy ksiąg, właściciele ziemscy |
 | [siliusradicum.pl](https://siliusradicum.pl) | Górny Śląsk: spisy ksiąg i duplikatów |
+
+**Brak w Genetece nie znaczy, że aktu nie ma.** Sprawdź bazę dla danego regionu, potem skany. Gdy ktoś się przeprowadził, szukaj aktu ślubu: często podaje miejsce urodzenia.
 
 ### Skany ksiąg
 
@@ -220,6 +227,13 @@ To najczęstszy powód, że „nic nie ma”. Nazwisko Kowalski mogło być zapi
 **Za:** zgodni oboje rodzice z nazwiskiem panieńskim matki, ta sama wieś, wiek zgodny z innymi aktami, wzmianka o współmałżonku, nietypowe imiona rodzeństwa.
 
 **Przeciw:** inni rodzice, zgon w dzieciństwie, dziecko w niemożliwym wieku, inny współmałżonek w tym samym czasie.
+
+**Kilka osób o tym samym imieniu i nazwisku**
+1. Wypisz wszystkich kandydatów z tej wsi i sąsiednich parafii, nie tylko pierwszego pasującego.
+2. Porównaj rodziców, nazwisko panieńskie matki, małżonka, wiek, wieś i numer domu.
+3. Sprawdź zgony. Imię zmarłego dziecka często dostawało młodsze rodzeństwo.
+4. Otwórz skan, bo indeks często pomija wiek, rodziców albo miejsce.
+5. Jeśli dalej pasuje więcej niż jedna osoba, zapisz to jako nierozstrzygnięte. Nie zgaduj.
 
 **Szybkie sprawdzenie dat**
 - Ile lat miała matka przy każdym dziecku? Poniżej ok. 16 i powyżej ok. 48 to sygnał błędu.
